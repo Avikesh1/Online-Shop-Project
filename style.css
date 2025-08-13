@@ -3,26 +3,33 @@ body {
     margin: 0;
 }
 
+/* Header and navigation */
 header {
     background: #353143;
     color: white;
-    padding: 10px 20px;
+    padding: clamp(8px, 2vw, 20px); /* dynamic padding */
+    margin-bottom: clamp(10px, 2vw, 30px); /* dynamic margin */
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; /* allow wrapping on smaller screens */
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
 }
 
 .menu {
     list-style: none;
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;                     /* allows items to wrap on smaller screens */
+    gap: clamp(10px, 2vw, 20px);         /* dynamic spacing */
+    justify-content: center;             /* center menu items automatically */
+    padding: 0;
+    margin: 0;
 }
 
 .menu li {
@@ -32,40 +39,51 @@ nav {
 .menu a {
     color: white;
     text-decoration: none;
-    padding: 5px 10px;
+    padding: clamp(4px, 1vw, 10px) clamp(6px, 1.5vw, 12px);
 }
 
-.menu a:hover, .active {
+.menu a:hover,
+.active {
     background: #ff6600;
     border-radius: 5px;
 }
 
+/* Hero section */
 .hero {
     text-align: center;
-    padding: 50px;
+    padding: clamp(30px, 8vw, 80px) clamp(15px, 5vw, 40px);
+    margin-bottom: clamp(20px, 5vw, 60px); /* dynamic margin */
     background: #f4f4f4;
 }
 
+/* Products grid */
 .products {
     display: flex;
-    gap: 20px;
-    padding: 20px;
+    gap: clamp(10px, 3vw, 30px);
+    padding: clamp(10px, 5vw, 40px);
+    margin-bottom: clamp(20px, 5vw, 50px); /* dynamic margin */
+    flex-wrap: wrap; /* wrap cards on smaller screens */
+    justify-content: center;
 }
 
 .product-card {
     border: 1px solid #ddd;
-    padding: 15px;
+    padding: clamp(10px, 2vw, 20px);
+    margin: clamp(5px, 2vw, 15px); /* dynamic margin */
     text-align: center;
+    flex: 1 1 200px; /* responsive width */
+    max-width: 300px;
 }
 
 .product-card img {
     width: 100%;
+    height: auto;
 }
 
 button {
     background: #ff6600;
     color: white;
-    padding: 8px 12px;
+    padding: clamp(6px, 1.5vw, 12px) clamp(8px, 2vw, 16px);
     border: none;
     cursor: pointer;
 }
@@ -76,8 +94,26 @@ button:hover {
 
 footer {
     text-align: center;
-    padding: 15px;
+    padding: clamp(10px, 3vw, 20px);
+    margin-top: clamp(15px, 4vw, 30px); /* dynamic top margin */
     background: #353143;
     color: white;
-    margin-top: 20px;
+}
+
+/* Optional: smaller adjustments for very small devices */
+@media (max-width: 480px) {
+    .hero {
+        padding: clamp(20px, 10vw, 40px) clamp(10px, 5vw, 20px);
+        margin-bottom: clamp(15px, 8vw, 30px);
+    }
+
+    .products {
+        gap: clamp(5px, 5vw, 15px);
+        padding: clamp(5px, 5vw, 20px);
+        margin-bottom: clamp(10px, 5vw, 25px);
+    }
+
+    .product-card {
+        margin: clamp(5px, 3vw, 10px);
+    }
 }
