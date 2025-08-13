@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaravs Shop - Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1 class="logo">Aaravs Shop</h1>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="kids.html">Kids</a></li>
+                <li><a href="over60.html">Over 60's</a></li>
+                <!-- Cart with dynamic item count -->
+                <li><a href="cart.html" class="active">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3 id="total-cost">Total: ZAR 0.00</h3>
+        <button onclick="checkout()">Checkout</button>
+    </main>
+
+    <footer>
+        <p>© 2025 Aaravs Shop. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaravs Shop - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1 class="logo">Aaravs Shop</h1>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="kids.html">Kids</a></li>
+                <li><a href="over60.html">Over 60's</a></li>
+                <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Checkout</h2>
+        <div id="checkout-info">
+            <p>Thank you for your purchase! Please use the following banking details to complete your payment:</p>
+            <ul>
+                <li>Bank: Standard Bank</li>
+                <li>Account Name: Aaravs Shop Online Store</li>
+                <li>Account Number: 123456789</li>
+                <li>Branch Code: 012345</li>
+                <li>Reference: <span id="order-ref">Loading...</span></li>
+            </ul>
+
+            <p>Once the payment is made, please upload proof of payment below:</p>
+            <input type="file" id="proof-upload" accept="image/*,application/pdf">
+            <p id="upload-message"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Aaravs Shop. All rights reserved.</p>
+    </footer>
+
+    <script src="checkout.js"></script>
+    <script>
+        // Ensure the order reference from localStorage is displayed
+        document.addEventListener("DOMContentLoaded", () => {
+            const orderRefEl = document.getElementById("order-ref");
+            const proofUpload = document.getElementById("proof-upload");
+            const uploadMessage = document.getElementById("upload-message");
+
+            // Get order reference generated during checkout
+            const orderRef = localStorage.getItem("orderReference") || "N/A";
+
+            // Display it in the Reference span
+            if (orderRefEl) {
+                orderRefEl.textContent = orderRef;
+            }
+
+            // Handle proof of payment upload
+            if (proofUpload) {
+                proofUpload.addEventListener("change", () => {
+                    if (proofUpload.files.length > 0) {
+                        uploadMessage.innerHTML = `Proof of payment uploaded successfully for Order Reference: <strong>${orderRef}</strong>`;
+                    } else {
+                        uploadMessage.textContent = "";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
